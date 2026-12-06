@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { NAV_LINKS } from '../data/content'
 import logoLight from '../assets/logo/dflexpro-dark.png'
+import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -45,22 +46,25 @@ export default function Navbar() {
           ))}
         </div>
 
-        <Link
-          to="/#contact"
-          className="hidden items-center gap-1.5 rounded-full bg-pop px-5 py-2.5 text-sm font-bold text-ink transition-transform hover:-rotate-2 hover:scale-105 md:inline-flex"
-        >
-          Start a project
-          <ArrowUpRight size={16} strokeWidth={2.5} />
-        </Link>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <Link
+            to="/#contact"
+            className="hidden items-center gap-1.5 rounded-full bg-pop px-5 py-2.5 text-sm font-bold text-ink transition-transform hover:-rotate-2 hover:scale-105 md:inline-flex"
+          >
+            Start a project
+            <ArrowUpRight size={16} strokeWidth={2.5} />
+          </Link>
 
-        <button
-          className="rounded-full p-1.5 text-white md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          <button
+            className="rounded-full p-1.5 text-white md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>

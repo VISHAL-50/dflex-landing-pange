@@ -6,6 +6,26 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---------- Google Translate: hide default widget UI (we use our own switcher) ---------- */
+#google_translate_element,
+.goog-te-banner-frame,
+iframe.skiptranslate,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+  position: static !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
 body {
   @apply bg-ink text-white font-body antialiased;
 }
